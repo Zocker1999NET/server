@@ -23,6 +23,10 @@ in
 
   # userMcp also configured in specific modules
   userMcp.servers = {
+    ms-learn = {
+      type = "http";
+      url = "https://learn.microsoft.com/api/mcp";
+    };
     # TODO make dependent on osConfig trilium enabled
     trilium-notes = {
       type = "http";
