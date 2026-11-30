@@ -27,6 +27,8 @@
 
     "https://docs.hexos.com" = true;
 
+    "https://learn.microsoft.com" = true;
+
     "https://docs.nextcloud.com" = true;
 
     "https://www.npmjs.com/docs" = true;
@@ -49,6 +51,8 @@
     "https://go.dev/doc" = true;
 
     "https://nix.dev" = true;
+
+    "https://*.kit.edu" = true;
 
     "https://adguard-dns.io/kb" = true;
 
