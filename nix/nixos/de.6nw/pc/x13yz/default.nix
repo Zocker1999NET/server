@@ -1,10 +1,31 @@
 {
   inputs,
+  lib,
   self,
   ...
 }@flakeArg:
+let
+  inherit (lib.lists) singleton;
+in
 {
   modules = [
+
+    # workaround for wacom bug making pen unusable after suspend/resume
+    # probably: https://github.com/linuxwacom/input-wacom/issues/299
+    (
+      { pkgs, ... }:
+      {
+        environment.systemPackages = singleton (
+          pkgs.writeShellApplication {
+            name = "wacom-suspend-fix";
+            text = ''
+              sudo modprobe -r wacom
+              sudo modprobe wacom
+            '';
+          }
+        );
+      }
+    )
 
     # boot/system settings for "frontend" devices
     # TODO move to shared module
