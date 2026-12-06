@@ -11,6 +11,8 @@
 
     "https://docs.ansible.com" = true;
 
+    "https://developer.apple.com/documentation" = true;
+
     "https://caddyserver.com/docs" = true;
 
     "https://git-scm.com/docs" = true;
