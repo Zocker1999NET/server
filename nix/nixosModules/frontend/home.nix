@@ -9,9 +9,9 @@
 let
   inherit (builtins) concatStringsSep;
   inherit (config.lib.file) mkOutOfStoreSymlink;
-  inherit (lib.lists) forEach;
+  inherit (lib.lists) forEach singleton;
   inherit (lib.meta) getExe;
-  inherit (lib.strings) makeBinPath;
+  inherit (lib.strings) escapeShellArg makeBinPath;
   inherit (lib.modules)
     mkAfter
     mkIf
@@ -419,6 +419,45 @@ in
             # TL;DR: '%' = '\', rest is as normal
             local_pattern = (mkIf config.programs.yt-dlp.enable "[%s_-]%[([%w-_]+)%]%.[mw][kpe][v4b]m?$"); # tuned for yt-dlp default
           };
+        };
+    };
+
+    organize = {
+      enable = true;
+      settings =
+        let
+          downloadsDir = "~/Downloads";
+          paperlessTarget = "smb://paperless-scanner@10.11.11.72/paperless-scanner/";
+        in
+        {
+          rules = [
+            {
+              name = "Scans to Paperless";
+              locations = downloadsDir;
+              filters = [
+                { extension = "pdf"; }
+                # ext4 (recent kernels) exposes birth time via statx, so `created` works
+                {
+                  created = {
+                    mode = "newer";
+                    hours = 1;
+                  };
+                }
+                {
+                  python.code = ''
+                    import shlex
+
+                    return {
+                      "quoted_path": shlex.quote(str(path)),
+                    }
+                  '';
+                }
+              ];
+              actions = singleton {
+                shell.cmd = "kioclient5 move {python.quoted_path} ${escapeShellArg paperlessTarget}";
+              };
+            }
+          ];
         };
     };
 
