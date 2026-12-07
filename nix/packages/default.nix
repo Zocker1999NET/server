@@ -14,11 +14,18 @@
     let
       inherit (pkgs) callPackage;
       craneLib = inputs.crane.mkLib pkgs;
+
+      # simplematch is required by organize but not packaged in nixpkgs
+      simplematch = callPackage ./simplematch { };
     in
     {
       packages = {
 
         librespot-auth = callPackage ./librespot-auth { inherit craneLib; };
+
+        organize = callPackage ./organize { inherit simplematch; };
+
+        simplematch = simplematch;
 
         dns-dynamic-primary-reflector = callPackage ./dns-dynamic-primary-reflector { };
 

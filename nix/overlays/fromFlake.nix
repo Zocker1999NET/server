@@ -6,6 +6,7 @@ final: prev: {
     dns-dynamic-primary-reflector
     librespot-auth
     nft-update-addresses
+    organize
     pdfpagecount
     streamlined-client
     zfs-tools
