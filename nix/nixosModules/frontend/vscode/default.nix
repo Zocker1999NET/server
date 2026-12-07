@@ -55,6 +55,11 @@ in
         ./ide/nix.nix
       ];
 
+      openscad = imports [
+        ./defaults
+        ./ide/openscad.nix
+      ];
+
       python = imports [
         ./defaults
         ./ide/python.nix
