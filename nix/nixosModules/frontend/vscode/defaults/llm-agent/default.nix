@@ -39,6 +39,10 @@ in
     "chat.byokUtilityModelDefault" = "mainAgent";
     "chat.disableAIFeatures" = false;
     "chat.planAgent.defaultModel" = codingModelName;
+    "chat.pluginLocations" = {
+      # by design not vendored with NixOS config, for live dev-ing
+      "~/projects/agent-skills" = true;
+    };
     "chat.tools.terminal.blockDetectedFileWrites" = "outsideWorkspace";
     "chat.utilityModel" = utilityModelId;
     "chat.utilitySmallModel" = utilityModelId;
