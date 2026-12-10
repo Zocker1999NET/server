@@ -561,7 +561,7 @@ in
         # list of supported kernels taken from https://www.kernel.org/releases.html
         #inherit (pkgs.linuxKernel.packages) linux_6_18;
         #inherit (pkgs.linuxKernel.packages) linux_6_12;
-        inherit (pkgs.linuxKernel.packages) linux_6_6;
+        #inherit (pkgs.linuxKernel.packages) linux_6_6;
       };
 
     system = {
