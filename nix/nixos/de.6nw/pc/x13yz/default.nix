@@ -32,9 +32,6 @@ in
     (
       { pkgs, ... }:
       {
-        boot = {
-          initrd.systemd.enable = true; # required for password input to be handled by Plymouth
-        };
         # source: https://wiki.nixos.org/wiki/Plymouth#Usage
         boot = {
           plymouth = {
@@ -53,7 +50,6 @@ in
           };
           # enable "silent boot"
           consoleLogLevel = 3;
-          initrd.verbose = false;
           kernelParams = [
             "quiet"
             "udev.log_priority=3"
