@@ -4,6 +4,9 @@ let
   infinite = "999.99";
 in
 libBNet.backport.backportingConfigOverlay inputs.nixpkgs_unstable {
+  # immich-ml unbuildable in 26.11 until openexr build deps are fixed
+  # https://github.com/NixOS/nixpkgs/issues/599382
+  immich = "27.05";
   # unofficial client of proprietary online service, requires upgrades between NixOS releases
   # e.g. because of https://github.com/hrkfdn/ncspot/issues/1896
   ncspot = infinite;
