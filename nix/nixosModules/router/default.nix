@@ -140,15 +140,6 @@ in
   ];
 
   options = {
-    boot.loader.systemd-boot.bootCounting.enable = lib.mkOption {
-      description = ''
-        to already pin option which will be coming in the future
-        see https://nixos.org/manual/nixos/unstable/#sec-automatic-boot-assessment
-      '';
-      visible = false;
-      type = lib.types.bool;
-    };
-
     x-banananetwork.routerVM = {
 
       enable = lib.mkEnableOption "router functionality. This is intended to be disabled by a specialisation for recovery reasons";
@@ -488,6 +479,7 @@ in
     };
     # order of specialisation v. older generation not clear
     # and no plan which order is senseful, for now
+    # TODO use bootCounting for auto fallback to trivialNetwork specialisation
     boot.loader.systemd-boot.bootCounting.enable = false;
 
   };
