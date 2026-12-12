@@ -4,8 +4,6 @@ let
   infinite = "999.99";
 in
 libBNet.backport.backportingConfigOverlay inputs.nixpkgs_unstable {
-  # due to security issues in Immich v2.x.x of NixOS 26.05
-  immich = "26.11";
   # unofficial client of proprietary online service, requires upgrades between NixOS releases
   # e.g. because of https://github.com/hrkfdn/ncspot/issues/1896
   ncspot = infinite;
