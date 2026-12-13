@@ -126,7 +126,7 @@ in
             user = cfg.username;
           };
           default_session = {
-            command = "${pkgs.greetd.greetd}/bin/agreety";
+            command = "${pkgs.greetd}/bin/agreety";
           };
         };
       };
