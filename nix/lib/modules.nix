@@ -39,6 +39,9 @@ let
 
   # internal helpers
   applyOnValue = apply: { value, ... }@attr: attr // { value = apply attr; };
+  efficientApply =
+    applier: apply: applicant:
+    if apply == null then id else applier (def: apply (applicant def));
 in
 {
   _class = "flake";
@@ -47,10 +50,7 @@ in
     applyOnDefinition =
       apply: loc: type:
       # only "discharge" when required to reduce required calculations
-      if apply == null then
-        id
-      else
-        applyOnValue (def: apply (dischargeValue def.file loc type def.value));
+      efficientApply applyOnValue apply (def: dischargeValue def.file loc type def.value);
 
     dischargeValue =
       file: loc: type: value:
