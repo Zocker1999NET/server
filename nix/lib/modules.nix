@@ -50,15 +50,11 @@ in
     applyOnDefinition =
       apply: loc: type:
       # only "discharge" when required to reduce required calculations
-      efficientApply applyOnValue apply (def: dischargeValue def.file loc type def.value);
+      efficientApply applyOnValue apply (dischargeValue loc type);
 
     dischargeValue =
-      file: loc: type: value:
-      (mergeDefinitions loc type [
-        {
-          inherit file value;
-        }
-      ]).mergedValue;
+      loc: type: def:
+      (mergeDefinitions loc type [ def ]).mergedValue;
 
     # TODO upstream
     importsApplyIf = staticArg: map (i: if isPath i || isString i then importApply i staticArg else i);
