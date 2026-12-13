@@ -38,7 +38,7 @@ let
     ;
 
   # internal helpers
-  applyOnValue = apply: { value, ... }@attr: attr // { value = apply value; };
+  applyOnValue = apply: { value, ... }@attr: attr // { value = apply attr; };
 in
 {
   _class = "flake";
@@ -47,11 +47,18 @@ in
     applyOnDefinition =
       apply: loc: type:
       # only "discharge" when required to reduce required calculations
-      if apply == null then id else applyOnValue (v: apply (dischargeValue loc type v));
+      if apply == null then
+        id
+      else
+        applyOnValue (def: apply (dischargeValue def.file loc type def.value));
 
     dischargeValue =
-      loc: type: value:
-      (mergeDefinitions loc type [ { inherit value; } ]).mergedValue;
+      file: loc: type: value:
+      (mergeDefinitions loc type [
+        {
+          inherit file value;
+        }
+      ]).mergedValue;
 
     # TODO upstream
     importsApplyIf = staticArg: map (i: if isPath i || isString i then importApply i staticArg else i);
