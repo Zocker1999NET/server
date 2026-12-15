@@ -24,6 +24,7 @@ in
     #   see nix/nixosModules/default.nix
     default = chainOverlays [
       backports
+      bibletime-customs
       fromFlake
       taskwarrior3-customs
       upgrades
@@ -33,6 +34,8 @@ in
       (importOverlay ./backports.nix)
       (importOverlay ./backport-scopes-manually.nix)
     ];
+
+    bibletime-customs = importOverlay ./bibletime-customs;
 
     customisations = importOverlay ./customisations.nix;
 
