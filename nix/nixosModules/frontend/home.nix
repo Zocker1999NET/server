@@ -11,7 +11,7 @@ let
   inherit (config.lib.file) mkOutOfStoreSymlink;
   inherit (lib.lists) forEach singleton;
   inherit (lib.meta) getExe;
-  inherit (lib.strings) escapeShellArg makeBinPath;
+  inherit (lib.strings) escapeShellArg makeBinPath versionAtLeast;
   inherit (lib.modules)
     mkAfter
     mkIf
@@ -43,6 +43,9 @@ let
         }
     '';
   };
+
+  # TODO remove after https://github.com/NixOS/nixpkgs/issues/599673
+  syncthingtrayEnable = versionAtLeast pkgs.syncthingtray.version "2.1.10";
 in
 {
 
@@ -598,14 +601,15 @@ in
     # manual config required
     syncthing = {
       enable = true;
-      tray.enable = true;
+      tray.enable = syncthingtrayEnable;
     };
 
   };
 
   # syncthingtray typically starts to early to find the tray
   # TODO improve fix permanently
-  systemd.user.services.syncthingtray.Service.ExecStartPre = "sleep 10";
+  systemd.user.services.syncthingtray.Service.ExecStartPre =
+    mkIf config.services.syncthing.tray.enable "sleep 10";
 
   systemd.user = {
     services.task-sync = {
