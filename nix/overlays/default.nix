@@ -15,6 +15,8 @@ let
     (withSystem prev.stdenv.hostPlatform.system overlay) final prev;
   importOverlay = path: wrapOverlay (importWithFlake path);
 in
+# dev note: test-build overlayed packages via an appropriate NixOS config's pkgs,
+# i.e.: `.#nixosConfigurations.<host>.pkgs.<package>`
 {
   _class = "flake";
   flake.overlays = rec {
