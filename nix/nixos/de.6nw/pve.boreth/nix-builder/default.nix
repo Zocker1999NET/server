@@ -7,13 +7,15 @@
 
     # publish nix store via http
     (
-      { config, ... }:
+      { config, pkgs, ... }:
       {
         services.nix-serve = {
           enable = true;
           bindAddress = ""; # enable for both IPv4 & IPv6
           port = 5000;
           openFirewall = true;
+          # nix-serve was deprecated, see https://github.com/NixOS/nixpkgs/issues/596437#issuecomment-7763536599
+          package = pkgs.nix-serve-ng;
           secretKeyFile = config.secrix.services.nix-serve.secrets.secretKeyFile.decrypted.path;
         };
         # nix-store --generate-binary-cache-key nix-builder.boreth.pve.6nw.de-1 ./secret ./public
