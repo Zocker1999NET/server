@@ -80,7 +80,8 @@ in
       services.paperless = {
         configureTika = true; # for parsing "Office" documents & e-mails themselves
         settings = {
-          PAPERLESS_OCR_MODE = "skip"; # skip OCR if text is already present
+          PAPERLESS_ARCHIVE_FILE_GENERATION = "always"; # always generate PDF/A files (born-digital docs may be not PDF/A)
+          PAPERLESS_OCR_MODE = "auto"; # skip OCR if text is already present
           PAPERLESS_OCR_OUTPUT_TYPE = "pdfa";
           PAPERLESS_TASK_WORKERS = 2;
         };
