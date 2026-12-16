@@ -61,8 +61,6 @@ in
         # ASN assignment
         PAPERLESS_CONSUMER_ENABLE_ASN_BARCODE = "true";
         PAPERLESS_CONSUMER_ASN_BARCODE_PREFIX = "ASN";
-        # required to that my small QR codes can be read
-        PAPERLESS_CONSUMER_BARCODE_SCANNER = "ZXING";
       };
     }
 
