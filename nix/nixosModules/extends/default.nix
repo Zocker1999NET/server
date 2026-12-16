@@ -16,6 +16,7 @@
     ./podman.nix
     ./printing.nix
     ./samba.nix
+    ./tailscale-kernel-modules.nix
     ./tailscale.nix
   ];
 }
