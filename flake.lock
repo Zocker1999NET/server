@@ -64,11 +64,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795285958,
-        "narHash": "sha256-nYLvrevq04agX1v8yumTSurEORtWnF03/PTRxV81f/4=",
+        "lastModified": 1797098237,
+        "narHash": "sha256-OLEbIAiZu4o/uoFJKCeCLSTi6dlkLPYMea1SCiSRHDE=",
         "owner": "Zocker1999NET",
         "repo": "disko-install-menu",
-        "rev": "2da0cbeeff70c1bd1ba6340f44474627a6d95b63",
+        "rev": "dd99d3dd5fb1cac5552544ec0c1f741adfc1f0d7",
         "type": "github"
       },
       "original": {
