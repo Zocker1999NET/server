@@ -33,15 +33,12 @@
       url = "github:nix-community/lanzaboote";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        # do not follow crane (using it for different purposes)
       };
     };
     secrix = {
       url = "github:Platonic-Systems/secrix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    crane.url = "github:ipetkov/crane";
 
     # required for configs
     nixos-hardware = {
