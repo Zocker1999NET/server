@@ -9,9 +9,10 @@
     (
       { config, pkgs, ... }:
       {
+        # verify it works with: http://[fde3:b424:b5ce:1:be24:11ff:feb5:580c]:5000/nix-cache-info
         services.nix-serve = {
           enable = true;
-          bindAddress = ""; # enable for both IPv4 & IPv6
+          bindAddress = "*6"; # kernel's bindv6only=0 makes it dual-stack
           port = 5000;
           openFirewall = true;
           # nix-serve was deprecated, see https://github.com/NixOS/nixpkgs/issues/596437#issuecomment-7763536599
