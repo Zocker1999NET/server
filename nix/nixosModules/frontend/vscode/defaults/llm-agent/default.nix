@@ -16,11 +16,6 @@ in
     ./approvedUrls.nix
   ];
 
-  extensions = with pkgs.vscode-extensions; [
-    # github.copilot is the deprecated predecessor
-    github.copilot-chat
-  ];
-
   # userMcp also configured in specific modules
   userMcp.servers = {
     ms-learn = {
