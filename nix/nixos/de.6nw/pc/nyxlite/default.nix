@@ -91,7 +91,7 @@ in
                     installation_mode = "blocked";
                   };
                   # uBlock Origin
-                  # TODO use policies, taskwarrior:///5f7649da-66aa-4355-bc7d-119c02275e56
+                  # TODO use policies from frontend config for all Firefox setups
                   "uBlock0@raymondhill.net" = {
                     default_area = "navbar";
                   };
