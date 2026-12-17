@@ -1,15 +1,11 @@
 {
   importWithFlake,
+  lib,
   withSystem,
   ...
 }@flakeArg:
 let
-  inherit (builtins) foldl';
-  # TODO upstream
-  # https://github.com/NixOS/nixpkgs/issues/516604
-  chainOverlays =
-    overlays: final: prev:
-    foldl' (acc: elem: acc // elem final acc) prev overlays;
+  inherit (lib.fixedPoints) composeManyExtensions;
   wrapOverlay =
     overlay: final: prev:
     (withSystem prev.stdenv.hostPlatform.system overlay) final prev;
@@ -24,7 +20,7 @@ in
     # combines overlays that I assign by default to every of NixOS configuration of mine
     #   (does not include overlays from flake inputs)
     #   see nix/nixosModules/default.nix
-    default = chainOverlays [
+    default = composeManyExtensions [
       backports
       bibletime-customs
       fromFlake
@@ -32,7 +28,7 @@ in
       upgrades
     ];
 
-    backports = chainOverlays [
+    backports = composeManyExtensions [
       (importOverlay ./backports.nix)
       (importOverlay ./backport-scopes-manually.nix)
     ];
