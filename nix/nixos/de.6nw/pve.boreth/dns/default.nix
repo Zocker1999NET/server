@@ -1,9 +1,6 @@
 { lib, self, ... }@flakeArg:
 let
   inherit (builtins)
-    attrNames
-    attrValues
-    concatLists
     concatStringsSep
     ;
   inherit (lib.lists) singleton;
@@ -13,22 +10,7 @@ let
     sep: xs: f:
     concatStringsSep sep (map f xs);
 
-  # addresses from https://docs.hetzner.com/networking/dns/overview#authoritative-name-servers
-  hetznerSecondaryServers = {
-    "ns1.first-ns.de." = [
-      "213.239.242.238"
-      "2a01:4f8:0:a101::a:1"
-    ];
-    "robotns2.second-ns.de." = [
-      "213.133.100.103"
-      "2a01:4f8:0:1::5ddc:2"
-    ];
-    "robotns3.second-ns.com." = [
-      "193.47.99.3"
-      "2001:67c:192c::add:a3"
-    ];
-  };
-  hetznerSecondaryServerIPs = concatLists (attrValues hetznerSecondaryServers);
+  secondaryData = import ./secondaryData.nix;
 in
 {
   modules = [
@@ -163,13 +145,13 @@ in
                 $ORIGIN allglorytojesus.de.
                 $TTL 3600
                 @ IN SOA dns.boreth.pve.6nw.de. hostmaster.allglorytojesus.de. 1000 24h 2h 6w 1h
-                ${concatMapped "\n" (attrNames hetznerSecondaryServers) (name: ''
+                ${concatMapped "\n" secondaryData.all.hostnames (name: ''
                   @ IN NS ${name}
                 '')}
               '';
               extraConfig = ''
                 also-notify {
-                  ${concatMapped "\n" hetznerSecondaryServerIPs (ip: ''
+                  ${concatMapped "\n" secondaryData.all.ips (ip: ''
                     ${ip};
                   '')}
                 };
@@ -177,7 +159,7 @@ in
             };
           };
           # transfer ACL of the dynamic zone (upstream attr, not part of zonesExt)
-          zones."allglorytojesus.de.".slaves = hetznerSecondaryServerIPs;
+          zones."allglorytojesus.de.".slaves = secondaryData.all.ips;
         };
         secrix.services."bind".secrets = {
           # tsig-keygen -a hmac-sha512 router.boreth.pve.6nw.de. | secr encrypt dns.boreth.pve.6nw.de --system router.boreth.pve.6nw.de
