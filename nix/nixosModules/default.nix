@@ -50,6 +50,7 @@ in
       ./privacy.nix
       ./secrix.nix
       ./serverCommon.nix
+      ./sshHostKeyCheck.nix
       ./sshHostKeyPropagation.nix
       ./vmCommon.nix
       ./zfsServer.nix
