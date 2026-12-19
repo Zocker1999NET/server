@@ -72,6 +72,7 @@ let
           readOnly = true;
           default = pkgs.writeShellApplication {
             name = "dynamicIssue-module-${name}-generator";
+            inherit (config) runtimeInputs;
             text = config.script;
           };
         };
@@ -85,6 +86,13 @@ let
         # options
         description = mkOption {
           type = types.str;
+        };
+        runtimeInputs = mkOption {
+          type = with types; listOf package;
+          default = [ ];
+          description = ''
+            Packages to include on the script's PATH.
+          '';
         };
         script = mkOption {
           description = ''
