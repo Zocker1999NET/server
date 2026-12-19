@@ -1,7 +1,16 @@
-{ lib, self, ... }@flakeArg:
+{
+  lib,
+  libBNet,
+  self,
+  ...
+}@flakeArg:
 { config, options, ... }:
 let
+  inherit (libBNet.network) addDefaultCIDRs;
   inherit (lib.lists) singleton;
+
+  dnsSecondaryData = import ./../dns/secondaryData.nix;
+  dnsSecondarySources = addDefaultCIDRs dnsSecondaryData.all.ips;
 in
 {
   _class = "nixos";
@@ -37,13 +46,13 @@ in
           staticIPv4 = "10.32.1.112";
           forwardedPorts = {
             dns-tcp = {
-              sources = singleton "all";
+              sources = dnsSecondarySources;
               protocol = "tcp";
               wanPort = 53;
               lanPort = 53;
             };
             dns-udp = {
-              sources = singleton "all";
+              sources = dnsSecondarySources;
               protocol = "udp";
               wanPort = 53;
               lanPort = 53;
