@@ -82,6 +82,8 @@
 
     "https://www.php.net/manual" = true;
 
+    "https://docs.syncthing.net" = true;
+
     "https://man.archlinux.org" = true;
     "https://wiki.archlinux.org" = true;
 
