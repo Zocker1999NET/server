@@ -133,6 +133,18 @@ in
   _class = "flake";
   flake.lib.network = rec {
 
+    # append default CIDR (/32 or /128) to bare IP addresses, keep existing CIDRs
+    addDefaultCIDR =
+      ip:
+      if hasInfix "/" ip then
+        ip
+      else if hasInfix ":" ip then
+        "${ip}/128"
+      else
+        "${ip}/32";
+
+    addDefaultCIDRs = map addDefaultCIDR;
+
     formatMAC =
       let
         badChars = [
