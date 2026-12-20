@@ -31,7 +31,7 @@ let
     ;
   inherit (libBNet.network) formatMAC;
   inherit (lib.options) isOption mkOption;
-  inherit (lib.strings) hasPrefix;
+  inherit (lib.strings) hasInfix hasPrefix;
   inherit (lib.trivial) flip pipe warn;
   inherit (types) extendsSubmodule isOptionType subCombined;
   # just for better error messages
@@ -298,13 +298,37 @@ rec {
       };
     };
   };
+
+  sourceMatchesIpVersion =
+    ipVersion: source:
+    if hasPrefix "@" source then
+      true # nftables set reference matches all IP versions
+    else if hasInfix ":" source then
+      ipVersion == "ipv6"
+    else if hasInfix "." source then
+      ipVersion == "ipv4"
+    else
+      true; # named ranges are resolved later
+
   multiIpRule = listVariantSubmodule {
     single = "ipVersion";
     module = ipRule;
     optionArgs = {
       default = ipVersions; # for all
     };
-    # TODO filter IPs in other options
+    outputFilter = [
+      # only keep sources matching ipVersion of each rule
+      (map (
+        rule:
+        rule
+        // {
+          # hacky: rule.sources = mkOverride …; because it is cloned option value
+          sources = mkOverride (rule.sources.priority - 2) (
+            filter (sourceMatchesIpVersion rule.ipVersion) rule.sources.content
+          );
+        }
+      ))
+    ];
   };
 
   sourceRule = submodule (
