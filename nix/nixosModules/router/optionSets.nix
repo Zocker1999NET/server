@@ -96,34 +96,33 @@ let
       }:
       let
         refine = attrs: val: removeAttrs attrs (singleton plural) // { ${single} = val; };
-        modType =
-          (extendModules {
-            modules = module.getSubModules ++ [
-              {
-                key = "${modKey}.fakePlural";
-                disabledModules = singleton { key = modKey; };
-                options.${plural} = mkOption {
-                  # "fake" option to catch split values
-                  internal = true;
-                  type = types.addCheck types.raw (
-                    x:
-                    warn "option ${plural} is accessed after splitting up rules, this should normally not happen" true
-                  );
-                };
-              }
-              # workaround weird issue of multiple name definitions, no idea why that happens, but it is still a good idea to import that really explicitly
-              {
-                key = "${keyPref}.copyName"; # can be deduplicated across different listVariant resolves
-                config._module.args.name = mkOverride 0 single;
-              }
-            ];
-          }).type;
+        extMods = extendModules {
+          modules = module.getSubModules ++ [
+            {
+              key = "${modKey}.fakePlural";
+              disabledModules = singleton { key = modKey; };
+              options.${plural} = mkOption {
+                # "fake" option to catch split values
+                internal = true;
+                type = types.addCheck types.raw (
+                  x:
+                  warn "option ${plural} is accessed after splitting up rules, this should normally not happen" true
+                );
+              };
+            }
+            # workaround weird issue of multiple name definitions, no idea why that happens, but it is still a good idea to import that really explicitly
+            {
+              key = "${keyPref}.copyName"; # can be deduplicated across different listVariant resolves
+              config._module.args.name = mkOverride 0 single;
+            }
+          ];
+        };
         ourOpts = {
           ${plural} = mkListOptionOf (optionArgs // { original = opt; });
           ${ruleOpt} = mkOption {
             internal = true;
             readOnly = true;
-            type = types.listOf modType;
+            type = types.listOf extMods.type;
             default = pipe config (concatLists [
               inputFilter
               [ (cfg: map (refine (cfg._clone)) config.${plural}) ]
