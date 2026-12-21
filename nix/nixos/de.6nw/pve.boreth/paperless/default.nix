@@ -88,6 +88,21 @@ in
       };
     }
 
+    # hot-patch: IP isolation for Gotenberg & Tika
+    # TODO until https://github.com/NixOS/nixpkgs/pull/605296 lands on stable
+    {
+      systemd.services = {
+        gotenberg.serviceConfig = {
+          IPAddressAllow = "localhost";
+          IPAddressDeny = "any";
+        };
+        tika.serviceConfig = {
+          IPAddressAllow = "localhost";
+          IPAddressDeny = "any";
+        };
+      };
+    }
+
     # Paperless: localization settings
     (
       { config, ... }:
