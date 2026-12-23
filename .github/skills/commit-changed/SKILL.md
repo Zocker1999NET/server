@@ -1,8 +1,8 @@
 ---
 name: commit-changed
-description: Analyze changed files (ignoring untracked), suggest a commit message based on previous commits, and commit the changes.
+description: "Analyze changed files (ignoring untracked), suggest a commit message based on previous commits, and commit the changes."
+disable-model-invocation: true
 ---
-
 ## Purpose
 Automate the process of analyzing currently changed files (ignoring untracked ones), selecting an appropriate commit message based on previous commit messages for the same files, and committing the changes.
 

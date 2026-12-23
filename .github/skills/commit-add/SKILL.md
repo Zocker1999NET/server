@@ -1,8 +1,8 @@
 ---
 name: commit-add
-description: Commit only the currently opened and focused file, which is always untracked. Do not stage or commit any other files or changes.
+description: "Commit only the currently opened and focused file, which is always untracked. Do not stage or commit any other files or changes."
+disable-model-invocation: true
 ---
-
 ## Purpose
 Commit only the currently opened and focused file, which is always untracked. If there is a single-line unstaged diff in a tracked file that directly imports or references this file (e.g., `import ./commit-add.prompt.md`, `./commit-add.prompt.md`, etc.), include that change too. Do NOT stage or commit other references, such as usages of options, functions, or indirect mentions.
 
