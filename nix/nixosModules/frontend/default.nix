@@ -95,7 +95,7 @@ in
     };
 
     home-manager = {
-      users."${cfg.username}" = import ./home.nix;
+      users."${cfg.username}".imports = [ ./home.nix ];
     };
 
     networking = {
