@@ -56,6 +56,9 @@
 
     "https://*.kit.edu" = true;
 
+    "https://nvd.nist.gov" = true;
+    "https://services.nvd.nist.gov" = true;
+
     "https://adguard-dns.io/kb" = true;
 
     "https://jqlang.github.io/jq/manual" = true;
