@@ -93,6 +93,10 @@
 
     "https://docs.circuitpython.org" = true;
 
+    "https://manpages.debian.org" = true;
+    "https://security-tracker.debian.org" = true;
+    "https://wiki.debian.org" = true;
+
     "https://pipewire.pages.freedesktop.org" = true;
     "https://www.freedesktop.org" = true;
 
