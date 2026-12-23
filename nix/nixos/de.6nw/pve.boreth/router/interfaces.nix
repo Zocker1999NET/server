@@ -77,13 +77,6 @@ in
         "paperless" = {
           mac = "BC:24:11:9C:8F:04";
           staticIPv4 = "10.32.1.202";
-          forwardedPorts = {
-            smb = {
-              sources = singleton "network";
-              wanPort = 445;
-              lanPort = 445;
-            };
-          };
         };
         "taskchamp" = {
           mac = "BC:24:11:D4:5F:8A";
