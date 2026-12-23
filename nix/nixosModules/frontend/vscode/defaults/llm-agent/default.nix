@@ -16,8 +16,8 @@ in
     ./approvedUrls.nix
   ];
 
-  # userMcp also configured in specific modules
-  userMcp.servers = {
+  # mcpServers also configured in specific modules
+  mcpServers = {
     ms-learn = {
       type = "http";
       url = "https://learn.microsoft.com/api/mcp";
@@ -33,6 +33,10 @@ in
 
     "chat.byokUtilityModelDefault" = "mainAgent";
     "chat.disableAIFeatures" = false;
+    "chat.mcp.discovery.enabled" = {
+      # s.t. legacy Local harness can still use MCP servers; and nothing else
+      copilot = true;
+    };
     "chat.planAgent.defaultModel" = codingModelName;
     "chat.pluginLocations" = {
       # by design not vendored with NixOS config, for live dev-ing

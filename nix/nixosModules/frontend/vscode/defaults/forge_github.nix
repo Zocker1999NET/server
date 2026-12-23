@@ -11,7 +11,7 @@
     github.vscode-pull-request-github
   ];
 
-  userMcp.servers.github = {
+  mcpServers.github = {
     type = "http";
     url = "https://api.githubcopilot.com/mcp/";
   };

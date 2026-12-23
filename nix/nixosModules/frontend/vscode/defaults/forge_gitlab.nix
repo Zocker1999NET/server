@@ -43,7 +43,7 @@ in
 
     # configure the GitLab MCP server for each supported domain
     # see https://docs.gitlab.com/user/model_context_protocol/mcp_server/
-    userMcp.servers = genAttrs cfg.domains (domain: {
+    mcpServers = genAttrs cfg.domains (domain: {
       type = "http";
       url = "https://${domain}/api/v4/mcp";
       headers."X-Gitlab-Mcp-Server-Tool-Name-Prefix" = "${domain}_";

@@ -15,7 +15,7 @@ in
     jnoortheen.nix-ide
   ];
 
-  userMcp.servers.mcp-nixos = {
+  mcpServers.mcp-nixos = {
     type = "stdio";
     command = getExe pkgs.mcp-nixos;
   };
