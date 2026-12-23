@@ -30,6 +30,7 @@
     "https://docs.hexos.com" = true;
 
     "https://learn.microsoft.com" = true;
+    "https://msrc.microsoft.com" = true;
 
     "https://docs.nextcloud.com" = true;
 
