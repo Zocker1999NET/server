@@ -134,7 +134,7 @@ in
     keepassxc # also installed system-wide for quick unlock via Polkit
     (mkIf osConfig.services.tailscale.enable ktailctl) # Tailscale GUI client
     krita
-    libreoffice-qt6-fresh # "qt6" for KDE Plasma; "fresh" to get newer features
+    libreoffice-qt # "qt" for KDE Plasma
     okteta
     openscad-unstable
     streamlined-client # TODO manual required: xdg-settings set default-url-scheme-handler entertainment-decider streamlined-client_uri.desktop
