@@ -20,6 +20,8 @@ in
           "hf.co/Aleph-Alpha/Bienenelfe-Mini-GGUF:Q6_K" # 10.8 GiB, 12B parameters
           "qwen3-embedding:4b" # 2.5 GiB
         ];
+        host = "[::]";
+        port = 11434;
         openFirewall = true;
         syncModels = true; # delete unlisted models
       };
