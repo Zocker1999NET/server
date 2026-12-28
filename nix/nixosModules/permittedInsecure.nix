@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -12,8 +11,8 @@ let
   inherit (lib.modules) mkIf;
   inherit (lib.options) mkOption;
   inherit (lib.strings) versionAtLeast;
-  inherit (lib.trivial) flip pipe;
-  convertEntry = name: version: optional (versionAtLeast version pkgs.lib.version) name;
+  inherit (lib.trivial) flip pipe release;
+  convertEntry = name: version: optional (versionAtLeast version release) name;
   convertAttrs = flip pipe [
     (mapAttrsToList convertEntry)
     concatLists

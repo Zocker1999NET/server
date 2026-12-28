@@ -54,10 +54,11 @@ in
     backportingOverlay =
       backportPkgs: packageVersionMap: final: prev:
       let
+        inherit (prev.lib.trivial) release;
         backportOne =
           name: until:
           let
-            alreadyStable = hasAttr name prev && lib.versionAtLeast prev.lib.version until;
+            alreadyStable = hasAttr name prev && lib.versionAtLeast release until;
             stableSource = warn "consider removing ${name} from backports list as it is now available since ${until}" prev;
             source = if alreadyStable then stableSource else backportPkgs;
             pkg = getAttr name source;

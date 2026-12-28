@@ -27,7 +27,7 @@ let
   inherit (lib.lists) optionals singleton toposort;
   inherit (lib.network) netListMinus parseIP;
   inherit (lib.strings) conditionalString;
-  inherit (lib.trivial) flip pipe;
+  inherit (lib.trivial) flip pipe release;
   flat = concatMap (x: x);
   mkDefaultIf = cond: val: lib.mkDefault (lib.mkIf cond val);
   mkBlockOption =
@@ -88,7 +88,7 @@ let
                 ''
               else
                 "In IPv4 & IPv6, this means traffic to/from ${description}.";
-            default = defaultSince != null && lib.versionAtLeast lib.version defaultSince;
+            default = defaultSince != null && lib.versionAtLeast release defaultSince;
             inherit kind;
           };
           ipv4 = mkBlockOption {

@@ -7,13 +7,14 @@
   ...
 }:
 let
+  inherit (lib.trivial) release;
   nix_stable = "${modulesPath}";
   nix_unstable = "${inputs.nixpkgs_unstable}/nixos/modules";
   backport =
     { path, until }:
-    if lib.versionAtLeast lib.version until then
+    if lib.versionAtLeast release until then
       {
-        config.warnings = [ "backporting module ${path} is no longer required on NixOS ${lib.version}" ];
+        config.warnings = [ "backporting module ${path} is no longer required on NixOS ${release}" ];
       }
     else
       {
