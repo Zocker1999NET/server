@@ -88,6 +88,9 @@ in
         "nix-builder" = {
           mac = "BC:24:11:B5:58:0C";
         };
+        "ollama-cpu" = {
+          mac = "BC:24:11:55:29:2E";
+        };
       };
     };
 

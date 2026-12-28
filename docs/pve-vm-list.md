@@ -23,6 +23,7 @@ No entry shall ever be removed.
 - 802: `sdn-cockpit`
 - 803: `rfc-ss2025`
 - 804: `nix-builder`
+- 805: `ollama-cpu.boreth.pve.6nw.de`
 - 902: `debian.deploy.pc`
 - 903: `nix.dev.pc`
 - 904: `nixos.deploy.pc`

@@ -58,6 +58,7 @@ in
     "taskchamp.boreth.pve.6nw.de" = importSystem ./de.6nw/pve.boreth/taskchamp;
 
     "nix-builder.boreth.pve.6nw.de" = importSystem ./de.6nw/pve.boreth/nix-builder;
+    "ollama-cpu.boreth.pve.6nw.de" = importSystem ./de.6nw/pve.boreth/ollama-cpu;
 
     "empty" = importSystem ./de.6nw/temp/empty;
 
