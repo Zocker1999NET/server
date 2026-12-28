@@ -201,11 +201,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798004312,
-        "narHash": "sha256-14XMHI0AMIwbjUWfMGXQaMc+CyQaM0bYI0OCvogiOhQ=",
+        "lastModified": 1798436314,
+        "narHash": "sha256-+/GZvNT4cgtNWBZlljqapyolFTUdsHqyN+PV0LBgBXc=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "070e60a20d878be786dcc091dc2bfe6b8aaa3deb",
+        "rev": "87780fb919a8e3f8bc4f88a94cf04b3b5cc3faaa",
         "type": "github"
       },
       "original": {
