@@ -12,10 +12,6 @@ libBNet.backport.backportingConfigOverlay inputs.nixpkgs_unstable {
   ncspot = infinite;
   # llama.cpp pin in 26.11 lacks bienenelfe1 support, requires 0.40.26 (llama.cpp b13665), see https://github.com/ggml-org/llama.cpp/pull/34301
   ollama = "27.05";
-  # gain Git backend support early, see https://github.com/GothenburgBitFactory/taskwarrior/pull/4111
-  taskwarrior3 = "26.11";
-  # because of https://github.com/NixOS/nixpkgs/issues/546491, increases DB version, so cannot remove backport until 26.11 is released
-  trilium-desktop = "26.11";
   # backport all VSCode stuff as dev tools to prevent issues with online services
   vscode = infinite;
   vscode-fhs = infinite;
