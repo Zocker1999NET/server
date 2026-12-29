@@ -24,6 +24,7 @@ in
       backports
       bibletime-customs
       fromFlake
+      ollama-hf-download-fix
       taskwarrior3-customs
       upgrades
     ];
@@ -42,6 +43,8 @@ in
 
     # pkgs from this flake
     fromFlake = importOverlay ./fromFlake.nix;
+
+    ollama-hf-download-fix = importOverlay ./ollama-hf-download-fix;
 
     systemd-radv-fadeout = importOverlay ./systemd-radv-fadeout;
 
